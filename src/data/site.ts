@@ -68,7 +68,7 @@ export const heroSlides = [
   {
     id: 'accueil-1',
     titre: 'Donnez une seconde vie à vos objets',
-    texte: "BUTUS est une initiative togolaise d'économie circulaire. Notre application mobile arrive bientôt.",
+    texte: "BUTUS est une initiative togolaise d'économie circulaire. Notre application mobile est disponible sur Android.",
     lien: { href: '/mission', label: 'Découvrir BUTUS' },
     tone: 'forest',
   },
@@ -95,9 +95,9 @@ export const heroSlides = [
   },
   {
     id: 'accueil-5',
-    titre: "L'application BUTUS arrive bientôt",
-    texte: "Bientôt sur Android, puis sur iPhone. Simple, même si vous n'avez jamais acheté en ligne.",
-    lien: { href: '/application', label: "Voir l'application" },
+    titre: "Téléchargez l'application BUTUS",
+    texte: "Disponible sur Android dès maintenant, puis sur iPhone. Simple, même si vous n'avez jamais acheté en ligne.",
+    lien: { href: '/application', label: "Télécharger l'application" },
     tone: 'yellow',
   },
 ] as const;

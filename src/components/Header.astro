@@ -25,9 +25,9 @@ const isActive = (href: string) => norm(href) === current;
     </nav>
 
     <div class="flex items-center gap-3">
-      <span class="hidden sm:inline-flex items-center rounded-full bg-yellow px-4 py-2 text-sm font-bold text-black">
-        App bientôt disponible
-      </span>
+      <a href="/application" class="dl-pill hidden sm:inline-flex items-center rounded-full bg-yellow px-4 py-2 text-sm font-bold text-black">
+        Télécharger l'app
+      </a>
       <button
         type="button"
         class="menu-btn grid h-11 w-11 place-items-center rounded-full bg-white/10 lg:hidden"
@@ -54,14 +54,16 @@ const isActive = (href: string) => norm(href) === current;
           </li>
         ))}
       </ul>
-      <p class="mt-6 inline-flex items-center rounded-full bg-yellow px-4 py-2 text-sm font-bold text-black">
-        App bientôt disponible
-      </p>
+      <a href="/application" class="dl-pill mt-6 inline-flex items-center rounded-full bg-yellow px-4 py-2 text-sm font-bold text-black">
+        Télécharger l'app Android
+      </a>
     </nav>
   </div>
 </header>
 
 <style>
+  .dl-pill { transition: background-color 0.2s; }
+  .dl-pill:hover { background: #ffbb1f; }
   .nav-link { transition: color 0.2s, background-color 0.2s; }
   .nav-link:hover { color: #fff; background: rgb(255 255 255 / 0.08); }
   .nav-link.is-active { background: var(--color-green); color: #000; font-weight: 700; }

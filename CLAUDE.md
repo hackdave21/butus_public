@@ -177,8 +177,11 @@ butus_public/
 - **Ne jamais ajouter de formulaire, de champ de saisie, d'inscription, de connexion, de panier, de
   catalogue ni de recherche de produits**, même « pour plus tard ». Le seul moyen de contact, ce sont
   des liens directs (mailto, tel, WhatsApp, réseaux sociaux).
-- Parler de l'application **au futur** (« permettra », « bientôt »). Ne jamais laisser croire qu'on peut
-  déjà acheter ou vendre sur le site.
+- Depuis le 2026-12-16, l'app Android se **télécharge en APK** sur `/application` (bouton + 4 étapes
+  d'installation). Le fichier est déposé à la main dans `public_html/telechargements/butus.apk` (hors git,
+  exclu du `--delete` du déploiement) ; à chaque version, mettre à jour la constante `apk` (version,
+  taille) en haut de `application.astro`. Google Play et iPhone restent « bientôt ». Ne jamais laisser
+  croire qu'on peut acheter ou vendre **sur le site** : cela se fait dans l'application.
 - Toujours respecter la charte (§2). Ne jamais introduire de nouvelle couleur de marque ni de police autre que Roboto et Bricolage Grotesque.
 - Ne jamais inventer de chiffres, de témoignages, de logos partenaires ou de dates de lancement. Utiliser des emplacements `TODO:` visibles.
 - Rédiger en français simple, au vouvoiement, avec des phrases courtes.

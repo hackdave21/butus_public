@@ -19,9 +19,9 @@ const steps = [
     <div>
       <div data-reveal>
         <p class="kicker text-white/75">Comment ça marche</p>
-        <h2 id="app-title" class="mt-3 max-w-2xl">{compact ? "L'application arrive" : 'En trois étapes'}</h2>
+        <h2 id="app-title" class="mt-3 max-w-2xl">{compact ? "L'application est disponible" : 'En trois étapes'}</h2>
         <p class="mt-5 prose-width text-white/80">
-          Simple, même si vous n'avez jamais acheté en ligne. Voici ce que l'application BUTUS vous permettra de faire.
+          Simple, même si vous n'avez jamais acheté en ligne. Voici ce que l'application BUTUS vous permet de faire.
         </p>
       </div>
 
@@ -38,7 +38,7 @@ const steps = [
           </li>
         ))}
       </ol>
-      {compact && <a href="/application" class="btn btn-yellow mt-8" data-reveal>Découvrir l'application</a>}
+      {compact && <a href="/application" class="btn btn-yellow mt-8" data-reveal>Télécharger l'application</a>}
     </div>
 
     <div class="float relative grid items-center" data-reveal="right">

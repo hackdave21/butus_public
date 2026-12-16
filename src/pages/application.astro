@@ -8,8 +8,25 @@ import Audience from '../components/Audience.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 
+// APK Android diffusé depuis le site, en attendant le Play Store.
+// Le fichier est déposé à la main dans public_html/telechargements/ (hors git,
+// exclu du déploiement), toujours sous le même nom : à chaque nouvelle version,
+// remplacer le fichier puis mettre à jour `version` et `taille` ici.
+const apk = {
+  href: '/telechargements/butus.apk',
+  version: '1.0.0',
+  taille: '59 Mo',
+};
+
+const installation = [
+  { titre: 'Téléchargez', texte: 'Touchez « Télécharger pour Android » sur cette page, depuis votre téléphone.' },
+  { titre: 'Ouvrez le fichier', texte: 'Ouvrez « butus.apk » dans vos téléchargements ou dans la notification.' },
+  { titre: "Autorisez l'installation", texte: "Android demande d'autoriser votre navigateur à installer des applications. Activez l'option puis revenez en arrière." },
+  { titre: 'Installez et ouvrez', texte: "Touchez « Installer », puis « Ouvrir ». Créez votre compte avec votre numéro de téléphone." },
+];
+
 const features = [
-  { titre: 'Recherche simple', texte: 'Tapez « téléphone Samsung » ou « chaise » et trouvez tout de suite.', icon: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3' },
+  { titre: 'Recherche simple', texte: 'Tapez « téléphone Samsung » ou « chaise » et trouvez tout de suite.', icon: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3' },
   { titre: 'Catégories et filtres', texte: 'Prix, localisation, état, type de vendeur : affinez en un geste.', icon: 'M4 6h16M7 12h10M10 18h4' },
   { titre: 'Photos depuis le téléphone', texte: "Prenez vos photos ou choisissez-les dans la galerie, dans l'ordre que vous voulez.", icon: 'M4 8h3l2-3h6l2 3h3v11H4zM12 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6z' },
   { titre: 'Favoris', texte: 'Gardez les objets qui vous plaisent et soyez prévenu si le prix change.', icon: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z' },
@@ -26,29 +43,69 @@ const ecrans = [
   { id: 'livraison-2', label: 'Le détail et la livraison' },
 ] as const;
 const roadmap = [
-  { titre: 'Au lancement', points: ['Comptes Particulier et Boutique', 'Publication et recherche', 'Commande avec BUTUS', 'Livraison et suivi'], cls: 'bg-green text-black' },
-  { titre: 'Ensuite', points: ['Notation des vendeurs et livreurs', 'Paiement mobile intégré', 'Suivi GPS des livreurs'], cls: 'bg-mist text-forest' },
+  { titre: 'Au lancement', points: ['Comptes Particulier et Boutique', 'Publication et recherche', 'Commande avec BUTUS', 'Livraison et suivi', 'Paiement à la livraison'], cls: 'bg-green text-black' },
+  { titre: 'Ensuite', points: ['Notation des vendeurs et livreurs', 'Paiement Mobile Money dans l’application', 'Suivi GPS des livreurs', 'Disponible sur Google Play'], cls: 'bg-mist text-forest' },
   { titre: 'Plus tard', points: ["Estimation de l'impact environnemental", 'Programme de fidélité', 'Recommandations personnalisées'], cls: 'bg-mist text-forest' },
 ];
 const faq = [
-  { q: "Quand l'application sera-t-elle disponible ?", a: "L'application arrive bientôt, d'abord sur Android puis sur iPhone. La date de lancement sera annoncée ici et sur nos réseaux." },
+  { q: 'Pourquoi ne pas passer par Google Play ?', a: "L'application arrivera bientôt sur Google Play. En attendant, vous la téléchargez ici, sur butus.org. C'est la même application. Plus tard, Google Play la mettra à jour sans que vous perdiez votre compte." },
+  { q: 'Comment payer ?', a: "Pour le moment, vous payez en espèces au livreur, à la réception de l'objet. Le paiement Mobile Money dans l'application arrivera ensuite." },
+  { q: 'Et sur iPhone ?', a: "L'application iPhone viendra plus tard. Nous l'annoncerons ici et sur nos réseaux." },
   { q: "L'application sera-t-elle gratuite ?", a: "Les conditions d'utilisation (téléchargement, frais de livraison, commissions) seront précisées au lancement. <!-- TODO: réponse à confirmer par BUTUS -->" },
   { q: 'Puis-je contacter directement le vendeur ?', a: "Non. Pour votre sécurité, BUTUS fait le lien entre l'acheteur et le vendeur dans une messagerie dédiée, puis confirme la vente." },
   { q: 'Comment se passera la livraison ?', a: "Un livreur BUTUS récupère l'objet chez le vendeur et vous le remet. Vous suivez chaque étape et confirmez la réception avec un code." },
   { q: 'Dans quelles villes ?', a: 'Les zones couvertes au lancement seront annoncées prochainement. <!-- TODO: préciser les villes -->' },
 ];
 ---
-<Base title="L'application | BUTUS" description="Découvrez l'application mobile BUTUS : vendre, acheter et se faire livrer d'occasion au Togo. Bientôt sur Android, puis sur iPhone.">
+<Base title="L'application | BUTUS" description="Téléchargez l'application BUTUS pour Android : vendre, acheter et se faire livrer d'occasion au Togo. Paiement à la livraison.">
   <PageHero
     kicker="L'application"
-    title="L'application BUTUS arrive bientôt"
+    title="Téléchargez l'application BUTUS"
     lead="Achetez, vendez et faites-vous livrer depuis votre téléphone. Simple, même si vous n'avez jamais acheté en ligne."
   >
-    <div class="mt-2 flex flex-wrap gap-3" data-reveal style="--d:220ms">
-      <span class="inline-flex items-center gap-2 rounded-full bg-yellow px-4 py-2.5 text-sm font-bold text-black">Bientôt sur Android</span>
-      <span class="inline-flex items-center gap-2 rounded-full border border-white/30 px-4 py-2.5 text-sm font-bold">Puis sur iPhone</span>
+    <div class="mt-2 flex flex-wrap items-center gap-3" data-reveal style="--d:220ms">
+      <a href={apk.href} download="butus.apk" type="application/vnd.android.package-archive" class="btn btn-yellow">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+        Télécharger pour Android
+      </a>
+      <a href="#installer" class="btn btn-outline">Comment l'installer</a>
     </div>
+    <p class="mt-4 text-sm text-white/70" data-reveal style="--d:300ms">Version {apk.version}, {apk.taille}, Android 7 ou plus récent. iPhone : plus tard.</p>
   </PageHero>
+
+  <!-- Installation -->
+  <section id="installer" class="section scroll-mt-24" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="block-lg bg-yellow px-6 py-10 text-black md:px-12 md:py-14" data-reveal="zoom">
+        <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+          <div>
+            <p class="kicker text-black/70">Installation</p>
+            <h2 id="install-title" class="mt-3 max-w-2xl">Installer BUTUS en quatre étapes</h2>
+          </div>
+          <a href={apk.href} download="butus.apk" type="application/vnd.android.package-archive" class="btn btn-dark justify-self-start">Télécharger ({apk.taille})</a>
+        </div>
+        <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {installation.map((e, i) => (
+            <li class="block-md bg-white p-6 text-forest">
+              <span class="font-display flex h-11 w-11 items-center justify-center rounded-full bg-forest text-[1.25rem] text-white" aria-hidden="true">{i + 1}</span>
+              <h3 class="mt-5 text-[1.25rem]">{e.titre}</h3>
+              <p class="mt-2 text-[0.9375rem] leading-relaxed text-forest/80">{e.texte}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="mt-4 grid gap-4 lg:grid-cols-2">
+          <div class="block-md bg-forest p-6 text-white">
+            <h3 class="text-[1.125rem]">Android affiche un avertissement ?</h3>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-white/80">C'est normal pour une application qui ne vient pas de Google Play. Si Play Protect s'affiche, touchez « Plus d'infos » puis « Installer quand même ». Téléchargez BUTUS uniquement depuis butus.org.</p>
+          </div>
+          <div class="block-md bg-forest p-6 text-white">
+            <h3 class="text-[1.125rem]">Les mises à jour</h3>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-white/80">L'application vous prévient quand une nouvelle version est prête. Téléchargez-la ici et installez-la par-dessus l'ancienne : votre compte et vos commandes sont conservés.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Fonctionnalités -->
   <section class="section" aria-labelledby="features-title">
@@ -121,7 +178,7 @@ const faq = [
   </section>
 
   <Faq title="Vos questions sur l'application" items={faq} />
-  <CtaBand title="Envie d'en savoir plus ?" text="Suivez le lancement de l'application ou posez-nous vos questions." secondary={{ href: '/mission', label: 'Notre mission' }} />
+  <CtaBand title="Besoin d'aide pour installer ?" text="Une question sur l'installation ou l'application : l'équipe BUTUS vous répond." secondary={{ href: '#installer', label: 'Revoir les étapes' }} />
 </Base>
 
 <style>

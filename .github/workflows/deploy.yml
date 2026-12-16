@@ -75,10 +75,12 @@ jobs:
           #   /api       lien vers ../butus-api/public : c'est api.butus.org, ne JAMAIS supprimer
           #   /api.vide  dossier lié à l'API
           #   /.well-known/  certificats SSL de Hostinger
+          #   /telechargements/  APK de l'app, déposé à la main (hors git : ~23 Mo par version)
           rsync -az --delete --stats \
             --exclude '/api' \
             --exclude '/api.vide' \
             --exclude '/.well-known/' \
+            --exclude '/telechargements/' \
             -e "ssh -p ${{ secrets.SSH_PORT }}" \
             dist/ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}/"
 
