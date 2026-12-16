@@ -178,7 +178,9 @@ butus_public/
   catalogue ni de recherche de produits**, même « pour plus tard ». Le seul moyen de contact, ce sont
   des liens directs (mailto, tel, WhatsApp, réseaux sociaux).
 - Depuis le 2026-12-16, l'app Android se **télécharge en APK** sur `/application` (bouton + 4 étapes
-  d'installation). Le fichier est déposé à la main dans `public_html/telechargements/butus.apk` (hors git,
+  d'installation). Le fichier est déposé à la main dans `public_html/telechargements/` sous le nom de la
+  Release GitHub (`butus-1.0.2.apk`, **jamais renommé** : un même nom réutilisé faisait mélanger par le
+  CDN deux versions de même taille, APK refusé comme invalide) (hors git,
   exclu du `--delete` du déploiement) ; à chaque version, mettre à jour la constante `apk` (version,
   taille) en haut de `application.astro`. Google Play et iPhone restent « bientôt ». Ne jamais laisser
   croire qu'on peut acheter ou vendre **sur le site** : cela se fait dans l'application.

@@ -10,17 +10,22 @@ import CtaBand from '../components/CtaBand.astro';
 
 // APK Android diffusé depuis le site, en attendant le Play Store.
 // Le fichier est déposé à la main dans public_html/telechargements/ (hors git,
-// exclu du déploiement), toujours sous le même nom : à chaque nouvelle version,
-// remplacer le fichier puis mettre à jour `version` et `taille` ici.
+// exclu du déploiement), sous le nom donné par la Release GitHub
+// (`butus-1.0.2.apk`) : à chaque nouvelle version, déposer le nouveau fichier
+// SANS le renommer, puis mettre à jour `version` et `taille` ici.
+// Un nom par version : un même nom réutilisé faisait mélanger par le CDN des
+// morceaux de deux versions de même taille (APK refusé : « fichier invalide »).
+const version = '1.0.2';
 const apk = {
-  href: '/telechargements/butus.apk',
-  version: '1.0.2',
+  version,
+  href: `/telechargements/butus-${version}.apk`,
+  fichier: `butus-${version}.apk`,
   taille: '38 Mo',
 };
 
 const installation = [
   { titre: 'Téléchargez', texte: 'Touchez « Télécharger pour Android » sur cette page, depuis votre téléphone.' },
-  { titre: 'Ouvrez le fichier', texte: 'Ouvrez « butus.apk » dans vos téléchargements ou dans la notification.' },
+  { titre: 'Ouvrez le fichier', texte: 'Ouvrez le fichier « butus » dans vos téléchargements ou dans la notification.' },
   { titre: "Autorisez l'installation", texte: "Android demande d'autoriser votre navigateur à installer des applications. Activez l'option puis revenez en arrière." },
   { titre: 'Installez et ouvrez', texte: "Touchez « Installer », puis « Ouvrir ». Créez votre compte avec votre numéro de téléphone." },
 ];
@@ -64,7 +69,7 @@ const faq = [
     lead="Achetez, vendez et faites-vous livrer depuis votre téléphone. Simple, même si vous n'avez jamais acheté en ligne."
   >
     <div class="mt-2 flex flex-wrap items-center gap-3" data-reveal style="--d:220ms">
-      <a href={apk.href} download="butus.apk" type="application/vnd.android.package-archive" class="btn btn-yellow">
+      <a href={apk.href} download={apk.fichier} type="application/vnd.android.package-archive" class="btn btn-yellow">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
         Télécharger pour Android
       </a>
@@ -82,7 +87,7 @@ const faq = [
             <p class="kicker text-black/70">Installation</p>
             <h2 id="install-title" class="mt-3 max-w-2xl">Installer BUTUS en quatre étapes</h2>
           </div>
-          <a href={apk.href} download="butus.apk" type="application/vnd.android.package-archive" class="btn btn-dark justify-self-start">Télécharger ({apk.taille})</a>
+          <a href={apk.href} download={apk.fichier} type="application/vnd.android.package-archive" class="btn btn-dark justify-self-start">Télécharger ({apk.taille})</a>
         </div>
         <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {installation.map((e, i) => (
