@@ -288,7 +288,25 @@ jobs:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
       - name: Ajouter le serveur aux hôtes connus
-        run: ssh-keyscan -p "${{ secrets.SSH_PORT }}" -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          install -m 700 -d ~/.ssh
+          # Hostinger répond parfois lentement aux IP de GitHub : 5 essais.
+          for attempt in 1 2 3 4 5; do
+            if ssh-keyscan -T 20 -p "$SSH_PORT" -H "$SSH_HOST" > /tmp/host_keys 2>/tmp/keyscan.log \
+              && [ -s /tmp/host_keys ]; then
+              cat /tmp/host_keys >> ~/.ssh/known_hosts
+              echo "Clé du serveur récupérée (essai $attempt)."
+              exit 0
+            fi
+            echo "Essai $attempt : aucune réponse SSH du serveur."
+            sleep 15
+          done
+          cat /tmp/keyscan.log || true
+          echo "::error::Le serveur ne répond pas en SSH. Vérifier dans hPanel → Avancé → Accès SSH : SSH activé, hôte et port identiques aux secrets SSH_HOST / SSH_PORT."
+          exit 1
 
       - name: Envoyer les fichiers (rsync)
         run: |
